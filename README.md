@@ -4,7 +4,14 @@ Compare two Maven dependency trees or trace how a dependency entered a project. 
 
 ## Build
 
-Install a JDK 21 distribution such as Eclipse Temurin. Open a fresh terminal in the project directory. The Maven Wrapper downloads Maven 3.9.11 and build dependencies on first use.
+Install Git and JDK 21 (for example, Eclipse Temurin). The included wrapper downloads Maven 3.9.11 and build dependencies on first use, so allow network access. In a fresh terminal, run
+
+~~~sh
+git clone https://github.com/zidaneb29/maven-dependency-analyzer.git
+cd maven-dependency-analyzer
+~~~
+
+Choose the build commands for your shell.
 
 **Windows PowerShell**
 
@@ -14,11 +21,13 @@ java -version
 .\mvnw.cmd clean verify
 ```
 
-**Linux or macOS**
+**Linux**
 
 ```sh
 sh ./mvnw clean verify
 ```
+
+Expect `BUILD SUCCESS`. If Maven uses the wrong Java version, set `JAVA_HOME` to your JDK 21 directory and put its `bin` first on `PATH`. Run the samples from the repository root. Each command prints its result and exits.
 
 The executable JAR at `target/analyzer.jar` includes Jackson. In IntelliJ IDEA, open `pom.xml` as a project, select JDK 21 as the project SDK and use the Maven Wrapper for Maven builds.
 
